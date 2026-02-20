@@ -1,0 +1,377 @@
+:root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+            --light-bg: #f8f9fa;
+            --dark-text: #343a40;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 6px 20px rgba(0, 0, 0, 0.12); /* Slightly stronger */
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.2); /* Stronger on hover */
+            --transition-speed: 0.3s;
+        }
+
+        /* Base styles (Mobile First) */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top on mobile */
+            min-height: 100vh;
+            background-color: white; /* White background for mobile */
+            color: var(--dark-text);
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Main wrapper to contain header and forms for centering */
+        .main-content-wrapper {
+            width: 100%;
+            min-height: 100vh; /* Takes full height on mobile */
+            display: flex;
+            flex-direction: column; /* Stack header and forms vertically */
+            box-sizing: border-box;
+            max-width: 450px; /* Constrain overall width on desktop */
+        }
+
+        .login-header {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(to right, #007bff, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin: 0; /* No negative margins on mobile */
+            border-radius: 0; /* No border-radius on mobile */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 100%; /* Full width */
+            box-sizing: border-box;
+            z-index: 10; /* Ensure header is on top */
+        }
+
+        .login-header img {
+            max-width: 45px; /* Slightly smaller logo for mobile header */
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+        }
+
+        .login-header h1 {
+            margin: 0;
+            font-size: 1.5em; /* Smaller title for mobile */
+            font-weight: 500;
+        }
+
+        .login-header p {
+            margin: 5px 0 0;
+            font-size: 0.85em; /* Smaller text */
+            opacity: 0.9;
+        }
+
+        /* Wrapper for the forms area to manage stacking and transitions */
+        .forms-area-wrapper {
+            position: relative; /* Reference for absolute forms */
+            width: 100%;
+            flex-grow: 1; /* Allow forms area to take remaining height */
+            box-sizing: border-box;
+            /* On mobile, forms will stack naturally, no perspective needed here */
+            min-height: 400px; /* A fallback min-height to prevent squishing */
+            padding: 20px; /* Padding for the forms content on mobile */
+            background-color: white; /* Ensure white background below header on mobile */
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 0; /* Padding handled by forms-area-wrapper on mobile */
+            border-radius: 0;
+            box-shadow: none;
+            position: relative; /* Changed from absolute for stacking on mobile */
+            width: 100%;
+            height: auto; /* Dynamic height */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out;
+            transform: none; /* No 3D transform on mobile */
+            display: none; /* Hide by default */
+            flex-direction: column;
+            box-sizing: border-box;
+            overflow-y: auto; /* Enable scrolling for long forms */
+        }
+
+        .form-container.active {
+            opacity: 1;
+            pointer-events: all;
+            display: flex; /* Show active form */
+            z-index: 1;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 15px; /* Added margin-top */
+            margin-bottom: 15px; /* Reduced margin */
+            color: var(--primary-color);
+            font-size: 1.6em; /* Smaller heading for mobile */
+            font-weight: 500;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px; /* Reduced space */
+            color: var(--dark-text);
+            font-size: 0.9em; /* Smaller labels for mobile */
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%; /* Full width */
+            padding: 10px; /* Reduced padding */
+            margin-bottom: 15px; /* Reduced margin */
+            border: 1px solid var(--border-color);
+            border-radius: 6px; /* Slightly less rounded */
+            box-sizing: border-box;
+            font-size: 0.9em; /* Smaller font size */
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.35); /* Slightly more prominent focus highlight */
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px; /* Reduced min-height */
+        }
+
+        button {
+            width: 100%;
+            padding: 10px 12px; /* Reduced padding for mobile */
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em; /* Adjusted font size */
+            font-weight: 500;
+            margin-top: 5px; /* Added margin-top */
+            margin-bottom: 15px;
+            transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Lighter shadow */
+        }
+
+        button.primary-btn {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(to right, #007bff, #0056b3);
+        }
+
+        button:hover {
+            transform: none; /* No lift on mobile hover */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); /* Slightly more pronounced shadow on hover */
+        }
+        button.primary-btn:hover {
+            background-image: linear-gradient(to right, #0056b3, #004085);
+        }
+
+
+        .form-footer {
+            text-align: center;
+            font-size: 0.85em; /* Smaller font */
+            margin-top: auto; /* Push footer to the bottom */
+            padding-top: 10px;
+            color: var(--secondary-color);
+        }
+
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-speed), text-decoration var(--transition-speed);
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+
+        /* Message display styles */
+        .message-container {
+            padding: 10px; /* Reduced padding */
+            margin-bottom: 15px; /* Reduced margin */
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.85em; /* Smaller text */
+            font-weight: 500;
+            line-height: 1.4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: opacity 0.5s ease-in-out;
+        }
+        .message-container.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message-container.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .message-container ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        .message-container li {
+            margin-bottom: 3px;
+            text-align: left;
+            padding-left: 8px;
+        }
+        .message-container li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Specific Styling for Join Request Form (Mobile) --- */
+        .department-employee-group {
+            display: flex;
+            flex-direction: column; /* Stack vertically by default (mobile) */
+            gap: 0px; /* No gap on mobile */
+            margin-bottom: -5px; /* Adjust for stacked inputs */
+        }
+        .department-employee-group > div {
+            width: 100%; /* Full width for each on mobile */
+        }
+        .department-employee-group label,
+        .department-employee-group input {
+            margin-bottom: 15px; /* Ensure consistent spacing */
+        }
+
+        /* Desktop and Tablet Styles (apply above 600px) */
+        @media (min-width: 600px) {
+            body {
+                background-color: #fffffd;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                align-items: center; /* Center vertically on desktop */
+            }
+
+            .main-content-wrapper {
+                min-height: auto; /* Let content define height */
+                border-radius: 12px;
+                box-shadow: var(--shadow-light); /* Apply main shadow here */
+                max-width: 400px; /* Keep consistent width */
+                padding-right:10px;
+                padding-left: 10px;
+                overflow: hidden; /* Crucial for rounded corners on inner elements */
+            }
+
+            .login-header {
+                border-radius: 12px 12px 0 0; /* Rounded top corners */
+                padding: 20px;
+                margin-bottom: 0; /* No margin below header */
+                box-shadow: none; /* Shadow handled by main-content-wrapper */
+            }
+
+            .login-header img {
+                max-width: 50px;
+                margin-bottom: 10px;
+            }
+
+            .login-header h1 {
+                font-size: 1.6em;
+            }
+
+            .login-header p {
+                font-size: 0.9em;
+            }
+
+            .forms-area-wrapper {
+                min-height: 400px; /* Fixed height to allow forms to overlap */
+                perspective: 1000px; /* For 3D transformations */
+                padding: 30px; /* Increased padding for desktop forms content */
+                background-color: white; /* Background for the forms area */
+                border-radius: 0 0 12px 12px; /* Rounded bottom corners */
+                box-sizing: border-box;
+            }
+
+            .form-container {
+                padding: 15px; /* Padding handled by forms-area-wrapper now */
+                border-radius: 8px; /* Forms themselves don't need borders/shadows */
+                box-shadow: none;
+                position: absolute; /* Revert to absolute for overlay effect */
+                top: 0;
+                left: 0;
+                height: 100%; /* Fill forms-area-wrapper height */
+                transform: rotateY(90deg) scale(0.8); /* 3D transform for non-active forms */
+                transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+                display: flex; /* Always flex on desktop, controlled by .active */
+            }
+
+            .form-container.active {
+                transform: rotateY(0deg) scale(1);  
+            }
+
+            h2 {
+                margin-top: 0; /* Remove top margin from form specific h2 */
+                margin-bottom: 20px;
+                font-size: 1.8em;
+            }
+
+            label {
+                margin-bottom: 7px;
+                font-size: 0.95em;
+            }
+
+            input, textarea {
+                padding: 10px 10px;
+                margin-bottom: 18px;
+                border-radius: 8px;
+                font-size: 1em;
+            }
+
+            textarea {
+                min-height: 70px;
+            }
+
+            button {
+                padding: 12px 15px;
+                border-radius: 8px;
+                font-size: 1.1em;
+                margin-top: 15px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Standard button shadow */
+            }
+
+            button:hover {
+                transform: translateY(-2px); /* Slight lift on hover */
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Stronger hover shadow */
+            }
+
+            .message-container {
+                padding: 12px;
+                margin-bottom: 18px;
+                border-radius: 8px;
+                font-size: 0.95em;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            }
+
+            /* --- Specific Styling for Join Request Form (Desktop) --- */
+            .department-employee-group {
+                flex-direction: row; /* Side-by-side on desktop */
+                gap: 20px; /* Space between them */
+                margin-bottom: 0; /* Reset margin */
+            }
+            .department-employee-group > div {
+                width: 50%; /* Each takes half width */
+            }
+            .department-employee-group label,
+            .department-employee-group input {
+                margin-bottom: 0; /* Reset margin within group */
+            }
+            .department-employee-group .form-group-item input {
+                margin-bottom: 18px; /* Standard margin for inputs */
+            }
+        }

@@ -1,0 +1,530 @@
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffffd;
+            min-height: 100vh;
+            display: flex; /* Flex container for sidebar and content-wrapper */
+            flex-direction: column; /* Default to column for mobile */
+        }
+
+        /* --- Header Styles --- */
+        .header {
+            background-color: #283046;
+            color: white;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            position: fixed; /* Keep fixed for mobile */
+            top: 0;
+            left: 0;
+            z-index: 100;
+            border-bottom: 2px solid white;
+            box-sizing: border-box;
+            height: 60px;
+            /* Transition for desktop margin-left */
+            transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+        }
+
+        .header .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .header .actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header .actions button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        .header .actions button:hover {
+            color: #41b883;
+        }
+
+        /* Hamburger menu for mobile */
+        .header .hamburger-btn {
+            display: block; /* Shown by default on mobile */
+            font-size: 1.5em;
+            padding: 5px;
+        }
+
+        /* Notification Icon */
+        .notification-icon {
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 5px;
+            border-radius: 50%;
+            font-weight: bold;
+            min-width: 18px;
+            text-align: center;
+            line-height: 1;
+        }
+
+        /* --- Sidebar Styles (Mobile-First: Hidden Drawer) --- */
+        .sidebar {
+            width: 0; /* Hidden by default */
+            background-color: #283046;
+            color: white;
+            padding-top: 0;
+            position: fixed;
+            top: 0;
+            left: -250px; /* Off-screen */
+            z-index: 102; /* Above header when open on mobile */
+            overflow: hidden;
+            white-space: nowrap;
+            height: 100vh; /* Full viewport height */
+            transition: left 0.3s ease-in-out, width 0.3s ease-in-out; /* Smooth slide */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+        }
+
+        .sidebar.expanded {
+            width: 250px; /* Mobile expanded width */
+            left: 0; /* Slides into view */
+        }
+
+        /* Sidebar's own toggle button */
+        .sidebar .toggle-btn {
+            display: none; /* Hidden on mobile by default */
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            align-self: flex-start;
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            transition: color 0.3s;
+            height: 60px; /* Match header height */
+            align-items: center;
+            /* Position fixed to act as part of the sidebar top, but not overlap content */
+            position: sticky; /* Sticky positions it relative to its containing block, but also allows it to stick */
+            top: 0; /* sticks to the top of the viewport when scrolled */
+            background-color: #283046;
+            border-bottom: 2px solid white;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .sidebar .toggle-btn p {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            transform: rotate(90deg);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.expanded .toggle-btn p {
+            transform: rotate(0deg);
+        }
+
+        .sidebar .toggle-btn:hover {
+            color: #41b883;
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding-top: 8px; /* Initial padding below the toggle button/header placeholder */
+            flex-grow: 1;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 20px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .sidebar:not(.expanded) a span {
+            display: none;
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar a.logout {
+            background-color: #df2623;
+            margin-top: auto;
+            width: calc(100% - 40px);
+            margin-left: 20px;
+            margin-right: 20px;
+            text-align: center;
+            justify-content: center;
+        }
+        .sidebar.expanded .sidebar a.logout {
+            justify-content: flex-start;
+        }
+
+        /* --- Main Content Container (to hold Header and main-content) --- */
+        /* This wrapper is crucial to allow the header to flow with the main content */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column; /* Stack header and main content vertically */
+            flex-grow: 1;
+            width: 100%;
+            /* Initially no margin, adjusted by JS for desktop */
+            margin-left: 0;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        /* --- Main Content (the dashboard content) --- */
+        .main-content {
+            padding: 20px;
+            /* No need for extra padding top here, as header is part of flow and content-wrapper handles offset */
+            width: 100%; /* Will be calc'd relative to content-wrapper width */
+            box-sizing: border-box;
+            flex-grow: 1;
+        }
+
+        /* --- Mobile Overlay for Sidebar --- */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 101;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* --- User Profile Popup Styles (from hed.php) --- */
+        .user-profile-popup {
+            display: none;
+            position: fixed;
+            top: 60px; /* Adjusted to be directly below header */
+            right: 20px;
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 350px;
+            z-index: 103;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+        }
+
+        .user-profile-popup h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #283046;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-profile-popup p {
+            margin: 0.4rem 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #000;
+        }
+
+        .user-profile-popup strong {
+            color: #444;
+        }
+
+        .user-profile-popup button {
+            background-color: #007bff;
+            color: white;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .user-profile-popup button:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Dashboard Specific Styles --- */
+        .dashboard-title {
+            display: flex;
+            align-items: center;
+            margin: 15px 0 10px 0;
+            color: #283046;
+        }
+
+        .dashboard-title i {
+            font-size: 2rem;
+            color: #41b883;
+            margin-right: 10px;
+        }
+
+        .dashboard-title h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* Summary Cards */
+        .summary {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary div {
+            background-color: #41b883;
+            color: #fdf1dd;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .summary div:nth-child(2) { background-color: #f05030; }
+        .summary div:nth-child(3) { background-color: #f98c3a; }
+        .summary div:nth-child(4) { background-color: #00d1b2; }
+
+        .summary div:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .summary p {
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        .more-info {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9em;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .more-info i {
+            margin-left: 5px;
+        }
+
+        .more-info:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Table Section */
+        h2.section-title {
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #283046;
+            border-left: 5px solid #41b883;
+            padding-left: 10px;
+        }
+
+        .tables table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+            background-color:#ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.9em;
+        }
+
+        .tables table th {
+            background-color: #283046;
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .tables table td {
+            padding: 10px 12px;
+            color: #333;
+        }
+
+        .tables table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .tables table tbody tr:hover {
+            background-color: #eef1f5;
+            cursor: pointer;
+        }
+
+        .tables table tr td:first-child {
+            font-weight: 600;
+        }
+
+
+        /* --- Desktop & Tablet Media Queries --- */
+        @media (min-width: 769px) {
+            body {
+                flex-direction: row; /* Sidebar and content-wrapper side-by-side */
+            }
+
+            .header {
+                position: relative; /* Header is now part of the flow */
+                width: 100%; /* Occupy full width of content-wrapper */
+                margin-left: 0; /* Controlled by parent content-wrapper */
+                top: auto; /* Remove fixed positioning */
+                left: auto; /* Remove fixed positioning */
+                z-index: auto; /* Remove fixed positioning z-index */
+                border-bottom: 2px solid white; /* Keep border */
+            }
+
+            .sidebar {
+                width: 60px; /* Collapsed on desktop by default */
+                left: 0; /* Always visible */
+                height: 100vh; /* Full viewport height */
+                transition: width 0.3s ease-in-out;
+                z-index: 99;
+                padding-top: 0; /* Remove padding here, toggle-btn is sticky */
+                border-right: 2px solid white;
+                top: 0;
+            }
+
+            .sidebar.expanded {
+                width: 200px; /* Expanded width on desktop */
+            }
+
+            .sidebar .toggle-btn {
+                display: flex; /* Show desktop toggle button */
+                position: sticky; /* Make it sticky within the sidebar */
+                top: 0; /* Sticks to the top of the viewport/parent when scrolled */
+                left: 0; /* Ensure it stays left */
+                background-color: #283046;
+                height: 60px;
+                align-items: center;
+                border-bottom: 2px solid white;
+                width: 100%;
+                padding: 0 20px;
+            }
+            .sidebar.expanded .toggle-btn {
+                justify-content: flex-end;
+            }
+            .sidebar:not(.expanded) .toggle-btn {
+                justify-content: center;
+            }
+
+            /* Important: Content Wrapper now manages the horizontal shift */
+            .content-wrapper {
+                margin-left: 60px; /* Space for collapsed sidebar */
+                width: calc(100% - 60px); /* Occupy remaining width */
+                transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+            }
+
+            .sidebar.expanded + .content-wrapper { /* Adjust based on direct sibling selector */
+                margin-left: 200px; /* Space for expanded sidebar */
+                width: calc(100% - 200px);
+            }
+
+            .overlay {
+                display: none !important;
+            }
+
+            /* Dashboard Title */
+            .dashboard-title i {
+                font-size: 2.5rem;
+            }
+
+            .dashboard-title h1 {
+                font-size: 2.5rem;
+            }
+
+            /* Summary Cards */
+            .summary {
+                flex-direction: row;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .summary div {
+                flex: 1 1 calc(25% - 40px);
+                max-width: calc(25% - 40px);
+                padding: 30px 20px;
+            }
+
+            /* Table Section */
+            h2.section-title {
+                font-size: 1.5em;
+                margin-top: 30px;
+                margin-bottom: 15px;
+            }
+
+            .tables table {
+                font-size: 1em;
+            }
+            .tables table th, .tables table td {
+                padding: 12px 15px;
+            }
+
+            /* Profile Popup on Desktop */
+            .user-profile-popup {
+                top: 60px; /* Still fixed relative to viewport, so adjust top for the header */
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 768px) and (min-width: 481px) {
+            /* Tablet adjustments: Two summary cards per row */
+            .summary {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .summary div {
+                flex: 1 1 calc(50% - 30px);
+                max-width: calc(50% - 30px);
+            }
+        }
